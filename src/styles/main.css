@@ -546,7 +546,7 @@ section[id] { scroll-margin-top: 4.5rem; }
 .depoimentos__base { color: var(--cinza-claro); font-size: var(--t-pequeno); margin: 0.25rem 0 1.5rem; }
 .depoimento { padding-block: 2rem; border-top: 1px solid rgb(242 241 238 / 0.14); }
 .depoimento:last-child { border-bottom: 1px solid rgb(242 241 238 / 0.14); }
-.depoimento blockquote p { font-family: var(--fonte-titulo); font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem); line-height: 1.2; max-width: 32ch; }
+.depoimento blockquote p { font-family: var(--fonte-titulo); font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem); line-height: 1.32; max-width: 32ch; }
 .depoimento figcaption { margin-top: 1rem; font-size: var(--t-pequeno); color: var(--cinza-claro); }
 @media (min-width: 1024px) {
   .depoimentos__grade { grid-template-columns: repeat(12, 1fr); }
