@@ -48,7 +48,7 @@ h1, h2, h3 { font-weight: 400; }
 /* Marca de texto provisório */
 .confirmar {
   font-family: var(--fonte-texto);
-  font-size: max(0.72em, 11px);
+  font-size: clamp(11px, 0.72em, 13px);
   font-weight: 600;
   font-style: normal;
   letter-spacing: 0.02em;
