@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PR7 Arquitetura | Arquiteto em Schroeder/SC: casas, interiores e modular</title>
+  <meta name="description" content="PR7 Arquitetura, escritório do arquiteto Paulo R. Ribeiro em Schroeder/SC. Projetos residenciais, interiores e arquitetura modular, com acompanhamento do projeto até o fim da obra. Nota 5,0 no Google.">
+  <meta name="theme-color" content="#161616">
+  <link rel="canonical" href="https://pr7arquitetura.com.br/"> <!-- [CONFIRMAR domínio] -->
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph (prévia do link no WhatsApp/Instagram/Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="PR7 Arquitetura">
+  <meta property="og:title" content="PR7 Arquitetura | Arquiteto em Schroeder/SC">
+  <meta property="og:description" content="Casas, interiores e arquitetura modular, do primeiro traço ao fim da obra.">
+  <meta property="og:url" content="https://pr7arquitetura.com.br/"> <!-- [CONFIRMAR domínio] -->
+  <meta property="og:image" content="%OG_IMAGE%">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://picsum.photos">
+  <link rel="preconnect" href="https://fastly.picsum.photos">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/src/styles/main.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness", "ProfessionalService"],
+    "@id": "https://pr7arquitetura.com.br/#escritorio",
+    "name": "PR7 Arquitetura",
+    "description": "Escritório de arquitetura em Schroeder/SC: projetos residenciais, interiores e arquitetura modular, com acompanhamento de obra.",
+    "url": "https://pr7arquitetura.com.br/",
+    "telephone": "+55-47-99191-5696",
+    "image": "%OG_IMAGE%",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "R. Blumenau, 242",
+      "addressLocality": "Schroeder",
+      "addressRegion": "SC",
+      "postalCode": "89275-000",
+      "addressCountry": "BR"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:30", "closes": "12:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "13:30", "closes": "18:00" }
+    ],
+    "areaServed": "Schroeder, SC",
+    "founder": { "@type": "Person", "name": "Paulo R. Ribeiro", "jobTitle": "Arquiteto" },
+    "sameAs": ["https://www.instagram.com/pr7arquitetura/"],
+    "knowsAbout": ["Arquitetura residencial", "Design de interiores", "Arquitetura modular", "Construção off-site", "Acompanhamento de obra"]
+  }
+  </script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo" data-topo>
+    <div class="topo__barra">
+      <a class="marca" href="#inicio" aria-label="PR7 Arquitetura, voltar ao início">
+        <span class="marca__sigla">PR7</span>
+        <span class="marca__nome">Arquitetura</span>
+      </a>
+      <nav class="topo__nav" aria-label="Principal">
+        <ul>
+          <li><a href="#estudio">Estúdio</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#processo">Processo</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <a class="botao botao--contorno topo__cta" href="#contato">Iniciar projeto</a>
+      <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu-cheio" data-menu-abrir>
+        <span class="topo__menu-texto">Menu</span>
+        <span class="topo__menu-linhas" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menu em tela cheia (celular) -->
+  <div class="menu-cheio" id="menu-cheio" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu>
+    <nav aria-label="Menu do celular">
+      <ol class="menu-cheio__lista">
+        <li><a href="#estudio"><span>01</span>Estúdio</a></li>
+        <li><a href="#projetos"><span>02</span>Projetos</a></li>
+        <li><a href="#processo"><span>03</span>Processo</a></li>
+        <li><a href="#contato"><span>04</span>Contato</a></li>
+      </ol>
+    </nav>
+    <div class="menu-cheio__rodape">
+      <a class="botao botao--claro" href="#contato">Iniciar projeto</a>
+      <p>R. Blumenau, 242, Schroeder/SC<br><a href="https://wa.me/5547991915696">(47) 99191-5696</a></p>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <!-- ABERTURA -->
+    <section class="abertura" id="inicio" aria-labelledby="abertura-titulo">
+      <div class="abertura__foto" data-parallax>
+        <img data-img="hero" data-sizes="100vw" data-prioridade class="abertura__img">
+      </div>
+      <div class="abertura__veu" aria-hidden="true"></div>
+
+      <!-- Planta desenhada sobre a foto: assinatura visual da PR7 -->
+      <svg class="abertura__planta" viewBox="0 0 640 440" aria-hidden="true" focusable="false" data-planta>
+        <g class="planta__paredes">
+          <path d="M40 40 H600 V400 H40 Z"/>
+          <path d="M40 210 H250"/>
+          <path d="M310 210 H420 V400"/>
+          <path d="M250 40 V150"/>
+          <path d="M420 40 V140"/>
+          <path d="M420 180 V210 H600"/>
+          <path d="M520 210 V400"/>
+        </g>
+        <g class="planta__detalhes">
+          <path d="M250 210 A60 60 0 0 1 310 150"/>
+          <path d="M420 140 A40 40 0 0 1 460 180"/>
+          <path d="M70 70 H220 V180 H70 Z"/>
+          <path d="M290 70 H390 V110 H290 Z"/>
+          <path d="M450 240 H500 V370 H450 Z"/>
+          <path d="M120 400 V420 M330 400 V420"/>
+          <path d="M120 412 H330"/>
+          <path d="M620 40 V400 M612 40 H628 M612 400 H628"/>
+        </g>
+      </svg>
+
+      <div class="abertura__texto">
+        <h1 id="abertura-titulo" class="abertura__titulo">
+          <span class="linha"><span>Da planta à obra,</span></span>
+          <span class="linha"><span>com você.</span></span>
+        </h1>
+        <p class="abertura__sub">Escritório de arquitetura em Schroeder/SC: casas, interiores e construção modular, acompanhados do projeto até a entrega da obra.</p>
+      </div>
+      <a class="abertura__rolar" href="#estudio"><span>Role para conhecer</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <!-- 01 ESTÚDIO -->
+    <section class="secao estudio" id="estudio" aria-labelledby="estudio-titulo">
+      <div class="moldura">
+        <p class="secao__numero" aria-hidden="true">01 — Estúdio</p>
+        <div class="estudio__grade">
+          <h2 id="estudio-titulo" class="titulo-2 estudio__titulo" data-revelar>Um arquiteto do primeiro traço à última visita de obra.</h2>
+
+          <figure class="estudio__retrato" data-revelar-img>
+            <img data-img="paulo" data-sizes="(min-width: 1024px) 30vw, 80vw" class="estudio__img">
+            <figcaption><strong>Paulo R. Ribeiro</strong><br>Arquiteto, CAU <span class="confirmar">[CONFIRMAR]</span></figcaption>
+          </figure>
+
+          <div class="estudio__texto texto-corrido" data-revelar>
+            <p>A PR7 Arquitetura é o escritório do arquiteto Paulo R. Ribeiro, em Schroeder/SC. Cada projeto começa por uma conversa sobre como você vive, e quem desenha a sua casa é quem acompanha a obra até a entrega.</p>
+            <p>Além de casas e interiores, a PR7 trabalha com arquitetura modular e construção off-site: partes da obra são fabricadas fora do terreno e montadas no lugar, com prazo mais previsível, menos desperdício e um canteiro mais limpo. Paulo também é fundador da Noach Construtech. <span class="confirmar">[CONFIRMAR]</span></p>
+          </div>
+
+          <div class="estudio__elogios" data-revelar>
+            <h3 class="estudio__elogios-titulo">O que os clientes mais destacam</h3>
+            <ul>
+              <li>Acompanhamento do início ao fim da obra</li>
+              <li>Seu estilo entendido desde a primeira reunião</li>
+              <li>Ajuda na escolha de fornecedores e materiais</li>
+              <li>Entrega rápida e atendimento personalizado</li>
+              <li>Criatividade nas soluções</li>
+            </ul>
+          </div>
+
+          <figure class="estudio__detalhe" data-revelar-img>
+            <img data-img="estudioDetalhe" data-sizes="(min-width: 1024px) 22vw, 50vw" class="estudio__img" data-parallax-leve>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- NÚMEROS -->
+    <section class="numeros" aria-label="A PR7 em números">
+      <div class="moldura">
+        <ul class="numeros__lista">
+          <li class="numeros__item numeros__item--google">
+            <span class="numeros__valor"><span data-contar="5,0">5,0</span><span class="numeros__estrela" aria-hidden="true">★</span></span>
+            <span class="numeros__rotulo">nota no Google, com 19 avaliações</span>
+          </li>
+          <li class="numeros__item">
+            <span class="numeros__valor">00</span>
+            <span class="numeros__rotulo">anos de atuação <span class="confirmar">[CONFIRMAR]</span></span>
+          </li>
+          <li class="numeros__item">
+            <span class="numeros__valor">00</span>
+            <span class="numeros__rotulo">projetos entregues <span class="confirmar">[CONFIRMAR]</span></span>
+          </li>
+          <li class="numeros__item">
+            <span class="numeros__valor">00</span>
+            <span class="numeros__rotulo">obras acompanhadas <span class="confirmar">[CONFIRMAR]</span></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 02 PROJETOS -->
+    <section class="secao projetos" id="projetos" aria-labelledby="projetos-titulo">
+      <div class="moldura">
+        <p class="secao__numero" aria-hidden="true">02 — Projetos</p>
+        <div class="projetos__cabeca">
+          <h2 id="projetos-titulo" class="titulo-2" data-revelar>Trabalhos selecionados</h2>
+          <p class="projetos__intro" data-revelar>Casas, interiores, espaços comerciais e módulos. Filtre por tipo ou abra um projeto para ver as fotos e a ficha técnica.</p>
+        </div>
+        <div class="filtros" role="group" aria-label="Filtrar projetos por categoria" data-filtros></div>
+        <p class="sr-only" aria-live="polite" data-filtros-aviso></p>
+        <ul class="grade-projetos" data-grade-projetos></ul>
+        <noscript><p>Ative o JavaScript para ver os projetos.</p></noscript>
+      </div>
+    </section>
+
+    <!-- 03 PROCESSO -->
+    <section class="secao processo" id="processo" aria-labelledby="processo-titulo">
+      <div class="moldura">
+        <p class="secao__numero" aria-hidden="true">03 — Processo</p>
+        <div class="processo__cabeca">
+          <h2 id="processo-titulo" class="titulo-2" data-revelar>Como o seu projeto acontece</h2>
+          <p class="processo__nota">Etapas <span class="confirmar">[CONFIRMAR]</span></p>
+        </div>
+        <ol class="etapas" data-etapas>
+          <li class="etapa">
+            <span class="etapa__num" aria-hidden="true">1</span>
+            <h3 class="etapa__titulo">Primeira conversa</h3>
+            <p>Entendemos sua rotina, o terreno, o orçamento e o estilo que você quer para o espaço.</p>
+          </li>
+          <li class="etapa">
+            <span class="etapa__num" aria-hidden="true">2</span>
+            <h3 class="etapa__titulo">Estudo preliminar</h3>
+            <p>Primeiras plantas e volumes em 3D, para você enxergar o espaço antes de decidir.</p>
+          </li>
+          <li class="etapa">
+            <span class="etapa__num" aria-hidden="true">3</span>
+            <h3 class="etapa__titulo">Projeto executivo</h3>
+            <p>Todos os desenhos e detalhes que a obra precisa, compatibilizados com estrutura e instalações.</p>
+          </li>
+          <li class="etapa">
+            <span class="etapa__num" aria-hidden="true">4</span>
+            <h3 class="etapa__titulo">Materiais e fornecedores</h3>
+            <p>Ajuda para escolher acabamentos e indicação de fornecedores de confiança.</p>
+          </li>
+          <li class="etapa">
+            <span class="etapa__num" aria-hidden="true">5</span>
+            <h3 class="etapa__titulo">Acompanhamento de obra</h3>
+            <p>Visitas ao canteiro para que o que foi desenhado seja o que está sendo construído.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="secao depoimentos" aria-labelledby="depoimentos-titulo">
+      <div class="moldura depoimentos__grade">
+        <div class="depoimentos__nota">
+          <h2 id="depoimentos-titulo" class="titulo-3">O que dizem os clientes</h2>
+          <p class="depoimentos__valor" aria-label="Nota 5,0 de 5 no Google">5,0</p>
+          <p class="depoimentos__estrelas" aria-hidden="true">★★★★★</p>
+          <p class="depoimentos__base">19 avaliações no Google</p>
+          <a class="link-sublinhado" href="https://www.google.com/maps/search/?api=1&amp;query=PR7+Arquitetura+Schroeder+SC" target="_blank" rel="noopener">Ler as avaliações no Google<span class="sr-only"> (abre em nova aba)</span></a>
+        </div>
+        <div class="depoimentos__lista">
+          <figure class="depoimento" data-revelar>
+            <blockquote><p>Trecho real de uma avaliação do Google sobre o acompanhamento do início ao fim da obra. <span class="confirmar">[CONFIRMAR]</span></p></blockquote>
+            <figcaption>Nome do cliente <span class="confirmar">[CONFIRMAR]</span></figcaption>
+          </figure>
+          <figure class="depoimento" data-revelar>
+            <blockquote><p>Trecho real sobre ter o estilo entendido desde a primeira reunião. <span class="confirmar">[CONFIRMAR]</span></p></blockquote>
+            <figcaption>Nome do cliente <span class="confirmar">[CONFIRMAR]</span></figcaption>
+          </figure>
+          <figure class="depoimento" data-revelar>
+            <blockquote><p>Trecho real sobre a ajuda na escolha de fornecedores e materiais. <span class="confirmar">[CONFIRMAR]</span></p></blockquote>
+            <figcaption>Nome do cliente <span class="confirmar">[CONFIRMAR]</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 CONTATO -->
+    <section class="secao contato" id="contato" aria-labelledby="contato-titulo">
+      <div class="moldura">
+        <p class="secao__numero" aria-hidden="true">04 — Contato</p>
+        <div class="contato__grade">
+          <div class="contato__form-coluna">
+            <h2 id="contato-titulo" class="titulo-2" data-revelar>Conte sobre o seu projeto</h2>
+            <p class="contato__intro">Preencha os campos e a mensagem abre pronta no WhatsApp da PR7. Nada é enviado sem você confirmar.</p>
+
+            <form class="formulario" data-form-whatsapp data-numero="5547991915696" novalidate>
+              <div class="campo">
+                <label for="f-nome">Seu nome</label>
+                <input id="f-nome" name="nome" type="text" autocomplete="name" required>
+                <p class="campo__erro" id="f-nome-erro" hidden>Escreva seu nome para a PR7 saber com quem está falando.</p>
+              </div>
+              <div class="campo">
+                <label for="f-tipo">Tipo de projeto</label>
+                <select id="f-tipo" name="tipo">
+                  <option>Casa (residencial)</option>
+                  <option>Interiores</option>
+                  <option>Comercial</option>
+                  <option>Construção modular</option>
+                  <option>Reforma</option>
+                  <option>Ainda não sei</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="f-cidade">Cidade da obra <span class="campo__opcional">(opcional)</span></label>
+                <input id="f-cidade" name="cidade" type="text" autocomplete="address-level2">
+              </div>
+              <div class="campo">
+                <label for="f-msg">Mensagem <span class="campo__opcional">(opcional)</span></label>
+                <textarea id="f-msg" name="mensagem" rows="4" placeholder="Ex.: tenho um terreno de 360 m² e quero uma casa térrea"></textarea>
+              </div>
+              <button class="botao botao--cheio" type="submit">Enviar pelo WhatsApp</button>
+            </form>
+          </div>
+
+          <aside class="contato__info" aria-label="Endereço e horários">
+            <dl>
+              <div><dt>Endereço</dt><dd>R. Blumenau, 242<br>Schroeder/SC, 89275-000<br><a class="link-sublinhado" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Blumenau,+242,+Schroeder,+SC,+89275-000" target="_blank" rel="noopener">Como chegar<span class="sr-only"> (abre em nova aba)</span></a></dd></div>
+              <div><dt>Atendimento</dt><dd>Segunda a sexta<br>8h30–12h e 13h30–18h</dd></div>
+              <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5547991915696" target="_blank" rel="noopener">(47) 99191-5696</a></dd></div>
+              <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/pr7arquitetura/" target="_blank" rel="noopener">@pr7arquitetura</a></dd></div>
+              <div><dt>E-mail</dt><dd><span class="confirmar">[CONFIRMAR]</span></dd></div>
+            </dl>
+            <div class="mapa" data-mapa>
+              <iframe title="Mapa: PR7 Arquitetura, R. Blumenau, 242, Schroeder/SC" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://www.google.com/maps?q=R.+Blumenau,+242,+Schroeder,+SC,+89275-000&amp;output=embed"></iframe>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="moldura rodape__grade">
+      <p class="rodape__marca">PR7 <span>Arquitetura</span></p>
+      <p>Paulo R. Ribeiro, arquiteto<br>CAU <span class="confirmar">[CONFIRMAR]</span></p>
+      <p>R. Blumenau, 242<br>Schroeder/SC</p>
+      <ul class="rodape__links">
+        <li><a href="https://www.instagram.com/pr7arquitetura/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://wa.me/5547991915696" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
+      <p class="rodape__fim"><span>© <span data-ano>2026</span> PR7 Arquitetura</span><span>Site por <span class="confirmar">[CONFIRMAR]</span></span></p>
+    </div>
+  </footer>
+
+  <a class="whats-flutuante" href="https://wa.me/5547991915696" target="_blank" rel="noopener" aria-label="Conversar com a PR7 no WhatsApp" data-whats>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>
+  </a>
+
+  <!-- Detalhe do projeto (preenchido via JavaScript) -->
+  <div class="detalhe" role="dialog" aria-modal="true" aria-labelledby="detalhe-titulo" hidden data-detalhe>
+    <div class="detalhe__conteudo" data-detalhe-conteudo tabindex="-1"></div>
+  </div>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

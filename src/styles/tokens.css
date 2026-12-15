@@ -1,0 +1,48 @@
+/* ==========================================================
+   TOKENS — cores, fontes, espaços. Troque aqui e vale para o site todo.
+   Paleta "Pedra e madeira" (pr7-1), tirada do Instagram da PR7.
+   ========================================================== */
+:root {
+  /* Cores base */
+  --papel: #F2F1EE;          /* fundo principal */
+  --pedra: #D8D5CF;          /* fundo secundário, linhas */
+  --grafite: #2A2A29;        /* fundo escuro secundário */
+  --preto: #161616;          /* fundo escuro, texto principal */
+  --cinza: #57595D;          /* texto de apoio (AA sobre papel e pedra) */
+  --cinza-claro: #A3A39F;    /* texto de apoio sobre fundo escuro */
+
+  /* Destaque (troque estas duas para mudar a personalidade) */
+  --destaque: #C2AB99;       /* madeira: usar sobre fundos escuros */
+  --destaque-escuro: #62513D;/* madeira escura: texto e links sobre fundos claros */
+
+  /* Fontes */
+  --fonte-titulo: 'Instrument Serif', 'Times New Roman', serif;
+  --fonte-texto: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Escala tipográfica (fluida, celular → computador) */
+  --t-mini: 0.8125rem;                              /* 13px */
+  --t-pequeno: 0.9375rem;                           /* 15px */
+  --t-corpo: 1.0625rem;                             /* 17px */
+  --t-lead: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+  --t-3: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --t-2: clamp(2.5rem, 1.8rem + 3vw, 4.75rem);
+  --t-1: clamp(3.25rem, 1.6rem + 7.4vw, 9.5rem);
+  --t-numero: clamp(3.5rem, 2.4rem + 4.6vw, 7rem);
+
+  /* Espaços */
+  --margem: clamp(1.25rem, 0.6rem + 3.2vw, 4rem);   /* margem lateral */
+  --vao: clamp(1rem, 0.6rem + 1.6vw, 2rem);         /* espaço entre colunas */
+  --secao: clamp(6rem, 4rem + 9vw, 12rem);          /* respiro entre seções */
+  --largura-max: 1440px;
+
+  /* Movimento */
+  --suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --rapido: 240ms;
+  --medio: 600ms;
+
+  /* Camadas */
+  --z-topo: 50;
+  --z-whats: 40;
+  --z-menu: 60;
+  --z-detalhe: 70;
+}
