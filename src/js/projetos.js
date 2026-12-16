@@ -6,6 +6,7 @@ import { imagens } from '../data/imagens.js';
 import { imgHtml } from './img.js';
 import { revelar } from './movimento.js';
 import { logoSolidoSvg } from './logo.js';
+import { carrosselHtml, iniciarCarrossel } from './galeria.js';
 
 const POSICOES = ['a', 'b', 'c', 'd', 'e', 'f'];
 const SIZES = {
@@ -94,6 +95,7 @@ export function iniciarProjetos(mov) {
   let aberto = false;
   let voltarPara = null;
   let abertoPelaGrade = false;
+  let desligarCarrossel = () => {};
 
   grade.addEventListener('click', (e) => {
     if (e.target.closest('a.cartao')) { voltarPara = e.target.closest('a.cartao'); abertoPelaGrade = true; }
@@ -101,6 +103,7 @@ export function iniciarProjetos(mov) {
 
   function montar(p) {
     const f = fotos(p.slug);
+    const slides = [f.capa, ...f.galeria];
     const idx = projetos.indexOf(p);
     const prox = projetos[(idx + 1) % projetos.length];
     const ficha = [
@@ -116,23 +119,29 @@ export function iniciarProjetos(mov) {
         <button class="detalhe__fechar" type="button" data-fechar>Fechar<i aria-hidden="true"></i></button>
       </div>
       <article>
-        <header class="moldura detalhe__topo">
-          <p class="detalhe__categoria">${esc(CATEGORIAS[p.categoria])}</p>
-          <h2 class="detalhe__titulo" id="detalhe-titulo">${esc(p.nome)}</h2>
-        </header>
-        <figure class="moldura detalhe__capa">${imgHtml(f.capa, { sizes: '100vw', prioridade: true, larguraMax: 2200 })}</figure>
-        <div class="moldura detalhe__info">
-          <dl class="ficha">${ficha.map(([k, v]) => `<div><dt>${k}</dt><dd>${txt(v)}</dd></div>`).join('')}</dl>
-          <p class="detalhe__resumo">${txt(p.resumo)}</p>
+        <div class="detalhe__primeira">
+          <header class="moldura detalhe__topo">
+            <p class="detalhe__categoria">${esc(CATEGORIAS[p.categoria])}</p>
+            <h2 class="detalhe__titulo" id="detalhe-titulo">${esc(p.nome)}</h2>
+          </header>
+          <div class="moldura detalhe__palco">${carrosselHtml(slides, p.nome)}</div>
         </div>
-        <div class="moldura galeria">
-          ${f.galeria.map((g) => `<figure>${imgHtml(g, { sizes: '(min-width: 768px) 60vw, 100vw' })}</figure>`).join('')}
-        </div>
+        <section class="moldura detalhe__sobre" aria-labelledby="detalhe-sobre">
+          <h3 class="detalhe__continua">
+            <button type="button" id="detalhe-sobre" data-continua>Sobre o projeto<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          </h3>
+          <div class="detalhe__info">
+            <dl class="ficha">${ficha.map(([k, v]) => `<div><dt>${k}</dt><dd>${txt(v)}</dd></div>`).join('')}</dl>
+            <p class="detalhe__resumo">${txt(p.resumo)}</p>
+          </div>
+        </section>
         <div class="moldura">
           <a class="detalhe__proximo" href="#/projeto/${esc(prox.slug)}"><span>Próximo projeto</span><strong>${esc(prox.nome)}</strong></a>
         </div>
       </article>`;
     detalhe.scrollTop = 0;
+    desligarCarrossel();
+    desligarCarrossel = iniciarCarrossel(conteudo, slides);
   }
 
   function abrir(slug) {
@@ -160,6 +169,8 @@ export function iniciarProjetos(mov) {
     document.title = TITULO;
     const fim = () => {
       detalhe.hidden = true;
+      desligarCarrossel();
+      desligarCarrossel = () => {};
       conteudo.innerHTML = '';
       document.documentElement.style.overflow = '';
       mov.seguir();
@@ -191,12 +202,19 @@ export function iniciarProjetos(mov) {
   detalhe.addEventListener('click', (e) => {
     if (e.target.closest('[data-fechar]')) pedirFechar();
     if (e.target.closest('.detalhe__proximo')) abertoPelaGrade = false;
+    const continua = e.target.closest('[data-continua]');
+    if (continua) {
+      const alvo = continua.closest('.detalhe__sobre');
+      detalhe.scrollTo({ top: alvo.offsetTop - detalhe.querySelector('.detalhe__barra').offsetHeight, behavior: reduzMovimento ? 'auto' : 'smooth' });
+    }
   });
   document.addEventListener('keydown', (e) => {
     if (!aberto) return;
     if (e.key === 'Escape') pedirFechar();
     if (e.key === 'Tab') {
-      const lista = [...detalhe.querySelectorAll('a, button')];
+      // Com a foto ampliada aberta, o foco fica preso nela
+      const ampliada = detalhe.querySelector('[data-ampliada]:not([hidden])');
+      const lista = [...(ampliada || detalhe).querySelectorAll('a, button, [tabindex="0"]')].filter((el) => !el.disabled && el.getClientRects().length);
       const i = lista.indexOf(document.activeElement);
       if (e.shiftKey && i <= 0) { e.preventDefault(); lista[lista.length - 1].focus(); }
       else if (!e.shiftKey && i === lista.length - 1) { e.preventDefault(); lista[0].focus(); }
