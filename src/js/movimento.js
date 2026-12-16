@@ -55,26 +55,23 @@ export function iniciarMovimento({ reduzMovimento }) {
 }
 
 function animar() {
-  // ——— Abertura: linhas soltas chegam de vários lados e se alinham formando o logo PR7 ———
+  // ——— Abertura: cada traço do logo PR7 chega de um lado e se encaixa no lugar exato ———
   const svgLogo = document.querySelector('[data-logo-linhas]');
-  const linhas = svgLogo ? [...svgLogo.querySelectorAll('.logo-linhas__tracos line')] : [];
-  const guias = svgLogo ? [...svgLogo.querySelectorAll('.logo-linhas__guias line')] : [];
+  const tracos = svgLogo ? [...svgLogo.querySelectorAll('polygon')] : [];
   const r = gsap.utils.random;
 
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
   tl.from('.abertura__img', { scale: 1.14, duration: 2.4, ease: 'power3.out' }, 0)
-    .from(linhas, {
-      x: () => r(-520, 520),
-      y: () => r(-380, 380),
-      rotation: () => r(-80, 80),
-      scale: () => r(0.4, 1.6),
+    .from(tracos, {
+      x: () => r(-420, 420),
+      y: () => r(-320, 320),
+      rotation: () => r(-50, 50),
       opacity: 0,
       transformOrigin: '50% 50%',
-      duration: 2.1,
+      duration: 1.9,
       ease: 'expo.inOut',
-      stagger: { each: 0.022, from: 'random' },
+      stagger: { each: 0.14, from: 'random' },
     }, 0.15)
-    .fromTo(guias, { opacity: 0 }, { opacity: 0.22, duration: 1.4, stagger: 0.12, ease: 'power1.out' }, 1.6)
     .from('.abertura__titulo .linha > span', { yPercent: 110, duration: 1.4, stagger: 0.12 }, 0.7)
     .from('.abertura__sub', { autoAlpha: 0, y: 20, duration: 1.2 }, 1.1)
     .from('.abertura__rolar, .topo__barra', { autoAlpha: 0, duration: 1.2 }, 1.3);

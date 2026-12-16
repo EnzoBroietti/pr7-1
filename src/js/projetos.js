@@ -139,7 +139,7 @@ export function iniciarProjetos(mov) {
     const p = projetos.find((x) => x.slug === slug);
     if (!p) { history.replaceState(null, '', location.pathname + location.search); return; }
     montar(p);
-    document.title = `${p.nome} | PR7 Arquitetura`;
+    document.title = `${p.nome} | PR7`;
     if (!aberto) {
       aberto = true;
       detalhe.hidden = false;

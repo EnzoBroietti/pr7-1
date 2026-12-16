@@ -44,7 +44,7 @@ export const imagens = {
   },
   estudioDetalhe: {
     ...local('img/estudio-escritorio.webp'),
-    alt: 'Entrada com a placa da PR7 Arquitetura iluminada à noite',
+    alt: 'Entrada com a placa da PR7 iluminada à noite',
     proporcao: 1,
     foco: '50% 50%',
   },
