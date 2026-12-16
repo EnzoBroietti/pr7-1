@@ -174,11 +174,10 @@ section[id] { scroll-margin-top: 4.5rem; }
   align-items: center;
   gap: 2rem;
 }
-.marca { display: inline-flex; align-items: center; gap: 0.6rem; margin-right: auto; }
-.marca__simbolo { width: 30px; height: auto; flex: none; }
-.marca__nome { align-self: flex-end; padding-bottom: 0.2rem; }
-.marca__sigla { font-family: var(--fonte-titulo); font-size: 2rem; line-height: 1; letter-spacing: 0.01em; }
-.marca__nome { font-size: var(--t-mini); font-weight: 500; opacity: 0.8; }
+.marca { display: inline-flex; align-items: center; gap: 0.7rem; margin-right: auto; }
+.marca__simbolo { width: 34px; height: auto; flex: none; }
+.marca__sigla, .marca__nome { font-family: var(--fonte-titulo); font-size: 1.5rem; line-height: 1; letter-spacing: 0.01em; }
+.marca__nome { margin-left: -0.35rem; opacity: 0.8; }
 
 .topo__nav { display: none; }
 .topo__nav ul { display: flex; gap: clamp(1.5rem, 2.5vw, 2.75rem); }
@@ -272,9 +271,9 @@ section[id] { scroll-margin-top: 4.5rem; }
 }
 .abertura__logo {
   position: absolute;
-  top: 13%;
+  bottom: calc(100% + clamp(2rem, 7vh, 4rem));
   right: var(--margem);
-  width: min(52vw, 260px);
+  width: min(46vw, 230px);
   overflow: visible;
   pointer-events: none;
 }
@@ -331,7 +330,9 @@ section[id] { scroll-margin-top: 4.5rem; }
 @keyframes rolar { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
 
 @media (min-width: 1024px) {
-  .abertura__logo { top: clamp(6.5rem, 15vh, 9rem); right: calc(var(--margem) + 3vw); width: min(24vw, 360px); }
+  /* No computador o logo fica ao lado do título, com a base alinhada à última linha */
+  .abertura__cabeca { position: relative; width: fit-content; }
+  .abertura__logo { right: auto; bottom: calc(var(--t-1) * 0.17); left: calc(100% + clamp(3rem, 6vw, 6.5rem)); width: min(19vw, 290px); }
   .abertura__texto { padding-bottom: clamp(6rem, 14vh, 10rem); }
 }
 
@@ -696,7 +697,7 @@ section[id] { scroll-margin-top: 4.5rem; }
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--pedra);
 }
-.detalhe__barra .marca__sigla { font-size: 1.6rem; }
+.detalhe__barra .marca__sigla, .detalhe__barra .marca__nome { font-size: 1.35rem; }
 .detalhe__fechar { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 44px; font-size: var(--t-pequeno); font-weight: 600; }
 .detalhe__fechar i { position: relative; width: 20px; height: 20px; }
 .detalhe__fechar i::before, .detalhe__fechar i::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: currentColor; transform: rotate(45deg); }

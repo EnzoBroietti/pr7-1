@@ -68,10 +68,10 @@ function animar() {
       rotation: () => r(-50, 50),
       opacity: 0,
       transformOrigin: '50% 50%',
-      duration: 1.9,
+      duration: 1.25,
       ease: 'expo.inOut',
-      stagger: { each: 0.14, from: 'random' },
-    }, 0.15)
+      stagger: { each: 0.08, from: 'random' },
+    }, 0.1)
     .from('.abertura__titulo .linha > span', { yPercent: 110, duration: 1.4, stagger: 0.12 }, 0.7)
     .from('.abertura__sub', { autoAlpha: 0, y: 20, duration: 1.2 }, 1.1)
     .from('.abertura__rolar, .topo__barra', { autoAlpha: 0, duration: 1.2 }, 1.3);
