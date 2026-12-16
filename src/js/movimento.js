@@ -61,8 +61,8 @@ function animar() {
   const r = gsap.utils.random;
 
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  tl.from('.abertura__img', { scale: 1.14, duration: 2.4, ease: 'power3.out' }, 0)
-    .from(tracos, {
+  tl.from('.abertura__img', { scale: 1.14, duration: 2.4, ease: 'power3.out' }, 0);
+  if (tracos.length) tl.from(tracos, {
       x: () => r(-420, 420),
       y: () => r(-320, 320),
       rotation: () => r(-50, 50),
@@ -71,8 +71,8 @@ function animar() {
       duration: 1.25,
       ease: 'expo.inOut',
       stagger: { each: 0.08, from: 'random' },
-    }, 0.1)
-    .from('.abertura__titulo .linha > span', { yPercent: 110, duration: 1.4, stagger: 0.12 }, 0.7)
+    }, 0.1);
+  tl.from('.abertura__titulo .linha > span', { yPercent: 110, duration: 1.4, stagger: 0.12 }, 0.7)
     .from('.abertura__sub', { autoAlpha: 0, y: 20, duration: 1.2 }, 1.1)
     .from('.abertura__rolar, .topo__barra', { autoAlpha: 0, duration: 1.2 }, 1.3);
 
@@ -82,7 +82,7 @@ function animar() {
     ease: 'none',
     scrollTrigger: { trigger: '.abertura', start: 'top top', end: 'bottom top', scrub: true },
   });
-  gsap.to('[data-parallax-leve]', {
+  if (document.querySelector('[data-parallax-leve]')) gsap.to('[data-parallax-leve]', {
     yPercent: -8,
     ease: 'none',
     scrollTrigger: { trigger: '.estudio', start: 'top bottom', end: 'bottom top', scrub: true },
