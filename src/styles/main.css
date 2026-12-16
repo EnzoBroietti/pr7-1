@@ -167,8 +167,7 @@ section[id] { scroll-margin-top: 4.5rem; }
 }
 .topo--oculto { transform: translateY(-100%); }
 .topo__barra {
-  max-width: var(--largura-max);
-  margin-inline: auto;
+  /* topo e abertura usam a largura toda da tela; as seções abaixo seguem --largura-max */
   padding: 1rem var(--margem);
   display: flex;
   align-items: center;
@@ -282,8 +281,6 @@ section[id] { scroll-margin-top: 4.5rem; }
 .abertura__texto {
   position: absolute;
   inset: auto 0 0;
-  max-width: var(--largura-max);
-  margin-inline: auto;
   padding: 0 var(--margem) clamp(6rem, 12vh, 9rem);
 }
 .abertura__titulo {
@@ -330,9 +327,9 @@ section[id] { scroll-margin-top: 4.5rem; }
 @keyframes rolar { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
 
 @media (min-width: 1024px) {
-  /* No computador o logo fica ao lado do título, com a base alinhada à última linha */
-  .abertura__cabeca { position: relative; width: fit-content; }
-  .abertura__logo { right: auto; bottom: calc(var(--t-1) * 0.17); left: calc(100% + clamp(3rem, 6vw, 6.5rem)); width: min(19vw, 290px); }
+  /* No computador o logo fica do lado direito, na altura do título, com a base alinhada à última linha */
+  .abertura__cabeca { position: relative; }
+  .abertura__logo { right: clamp(0rem, 5vw, 7rem); bottom: calc(var(--t-1) * 0.17); width: min(19vw, 300px); }
   .abertura__texto { padding-bottom: clamp(6rem, 14vh, 10rem); }
 }
 
