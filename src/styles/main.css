@@ -330,7 +330,9 @@ section[id] { scroll-margin-top: 4.5rem; }
   /* No computador o logo fica do lado direito, na altura do título, com a base alinhada à última linha */
   .abertura__cabeca { position: relative; }
   .abertura__logo { right: clamp(0rem, 5vw, 7rem); bottom: calc(var(--t-1) * 0.17); width: min(19vw, 300px); }
-  .abertura__texto { padding-bottom: clamp(6rem, 14vh, 10rem); }
+  /* frase deslocada da margem, mais perto do centro da tela */
+  .abertura__texto { padding-bottom: clamp(6rem, 14vh, 10rem); padding-left: calc(var(--margem) + 8vw); }
+  .abertura__rolar { left: calc(var(--margem) + 8vw); }
 }
 
 /* ==========================================================
