@@ -2,82 +2,83 @@
  * PROJETOS — textos e ficha técnica.
  * As fotos de cada projeto ficam em src/data/imagens.js → imagens.projetos[slug].
  *
- * Para adicionar um projeto: copie um bloco, troque o slug (sem espaços/acentos),
+ * Para adicionar um projeto: copie um bloco, troque o slug (sem espaços/acentos)
  * e crie a entrada com o mesmo slug em imagens.js.
  * "categoria" precisa ser uma das chaves de CATEGORIAS.
- * "destaque: true" deixa o projeto maior na grade.
  *
- * Tudo marcado [CONFIRMAR] é texto provisório.
+ * Nomes e descrições abaixo só descrevem o que aparece nas imagens do Instagram.
+ * Tudo marcado [CONFIRMAR] é provisório.
  */
 
 export const CATEGORIAS = {
   residencial: 'Residencial',
   interiores: 'Interiores',
-  comercial: 'Comercial', // [CONFIRMAR se a PR7 faz comercial]
+  comercial: 'Comercial',
   modular: 'Modular',
+};
+
+const FICHA_VAZIA = {
+  local: '[CONFIRMAR]',
+  ano: '[CONFIRMAR]',
+  area: '[CONFIRMAR] m²',
+  status: '[CONFIRMAR]',
 };
 
 export const projetos = [
   {
-    slug: 'residencia-01',
-    nome: 'Residência 01', // [CONFIRMAR nome]
+    slug: 'casa-dois-pavimentos',
+    nome: 'Casa em dois pavimentos', // [CONFIRMAR nome]
     categoria: 'residencial',
-    destaque: true,
-    local: 'Schroeder/SC [CONFIRMAR]',
-    ano: '[CONFIRMAR]',
-    area: '[CONFIRMAR] m²',
-    status: 'Construída [CONFIRMAR]',
-    resumo: 'Casa térrea com volumes em balanço e grandes aberturas para o jardim. [CONFIRMAR descrição]',
+    ...FICHA_VAZIA,
+    resumo: 'Volume branco em balanço sobre a garagem, torre de tijolos e grandes panos de vidro voltados para a rua. [CONFIRMAR descrição]',
   },
   {
-    slug: 'interiores-02',
-    nome: 'Interiores 02', // [CONFIRMAR nome]
+    slug: 'cozinha-gourmet',
+    nome: 'Cozinha gourmet', // [CONFIRMAR nome]
     categoria: 'interiores',
-    local: 'Jaraguá do Sul/SC [CONFIRMAR]',
-    ano: '[CONFIRMAR]',
-    area: '[CONFIRMAR] m²',
-    status: 'Executado [CONFIRMAR]',
-    resumo: 'Sala de jantar integrada, com marcenaria em madeira natural e luz do dia o tempo todo. [CONFIRMAR descrição]',
+    ...FICHA_VAZIA,
+    resumo: 'Bancada escura com iluminação embutida, banquetas altas e marcenaria pensada para receber. [CONFIRMAR descrição]',
   },
   {
-    slug: 'modular-03',
-    nome: 'Módulo 03', // [CONFIRMAR nome]
+    slug: 'modulo-habitacional',
+    nome: 'Módulo habitacional', // [CONFIRMAR nome]
     categoria: 'modular',
-    local: '[CONFIRMAR]',
-    ano: '[CONFIRMAR]',
-    area: '[CONFIRMAR] m²',
-    status: 'Em projeto [CONFIRMAR]',
-    resumo: 'Unidade fabricada fora do canteiro e montada no terreno em poucos dias, com menos entulho e prazo previsível. [CONFIRMAR descrição]',
+    ...FICHA_VAZIA,
+    resumo: 'Unidade fabricada fora do terreno e posicionada por guindaste: obra mais rápida, limpa e com prazo previsível. [CONFIRMAR descrição]',
   },
   {
-    slug: 'comercial-04',
-    nome: 'Comercial 04', // [CONFIRMAR nome]
-    categoria: 'comercial',
-    local: '[CONFIRMAR]',
-    ano: '[CONFIRMAR]',
-    area: '[CONFIRMAR] m²',
-    status: '[CONFIRMAR]',
-    resumo: 'Salão de atendimento com janelas do piso ao teto e mobiliário sob medida. [CONFIRMAR descrição]',
-  },
-  {
-    slug: 'residencia-05',
-    nome: 'Residência 05', // [CONFIRMAR nome]
+    slug: 'casa-terrea-patio',
+    nome: 'Casa térrea com pátio', // [CONFIRMAR nome]
     categoria: 'residencial',
-    local: '[CONFIRMAR]',
-    ano: '[CONFIRMAR]',
-    area: '[CONFIRMAR] m²',
-    status: '[CONFIRMAR]',
-    resumo: 'Fachada em tijolo claro e esquadrias de madeira, pensada para envelhecer bem. [CONFIRMAR descrição]',
+    ...FICHA_VAZIA,
+    resumo: 'Planta em L com cobertura plana, porta pivotante de madeira e garagem integrada ao jardim. [CONFIRMAR descrição]',
   },
   {
-    slug: 'interiores-06',
-    nome: 'Interiores 06', // [CONFIRMAR nome]
-    categoria: 'interiores',
-    destaque: true,
-    local: '[CONFIRMAR]',
-    ano: '[CONFIRMAR]',
-    area: '[CONFIRMAR] m²',
-    status: '[CONFIRMAR]',
-    resumo: 'Cozinha e estar em um só ambiente, com bancada comprida de madeira como ponto de encontro da casa. [CONFIRMAR descrição]',
+    slug: 'fachada-comercial',
+    nome: 'Fachada comercial', // [CONFIRMAR nome]
+    categoria: 'comercial',
+    ...FICHA_VAZIA,
+    resumo: 'Brises de madeira que filtram o sol e dão identidade à loja sem esconder a vitrine. [CONFIRMAR descrição]',
+  },
+  {
+    slug: 'casa-com-piscina',
+    nome: 'Casa com piscina', // [CONFIRMAR nome]
+    categoria: 'residencial',
+    ...FICHA_VAZIA,
+    resumo: 'Sala de jantar que se abre por inteiro para o deck e a piscina, com área gourmet e pergolado. [CONFIRMAR descrição]',
+  },
+  {
+    slug: 'residencia-marquise',
+    nome: 'Residência com marquise', // [CONFIRMAR nome]
+    categoria: 'residencial',
+    ...FICHA_VAZIA,
+    resumo: 'Volume revestido em madeira flutuando sobre a garagem, em contraste com o concreto da base. [CONFIRMAR descrição]',
+  },
+  {
+    slug: 'casa-telhado-aparente',
+    nome: 'Casa de telhado aparente', // [CONFIRMAR nome]
+    categoria: 'residencial',
+    ...FICHA_VAZIA,
+    resumo: 'Telhado cinza em várias águas, muro baixo e jardim na entrada: uma casa térrea pensada para a rotina da família. [CONFIRMAR descrição]',
   },
 ];

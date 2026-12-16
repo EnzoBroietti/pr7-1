@@ -5,6 +5,7 @@ import { projetos, CATEGORIAS } from '../data/projetos.js';
 import { imagens } from '../data/imagens.js';
 import { imgHtml } from './img.js';
 import { revelar } from './movimento.js';
+import { logoSolidoSvg } from './logo.js';
 
 const POSICOES = ['a', 'b', 'c', 'd', 'e', 'f'];
 const SIZES = {
@@ -111,7 +112,7 @@ export function iniciarProjetos(mov) {
     ];
     conteudo.innerHTML = `
       <div class="detalhe__barra">
-        <span class="marca"><span class="marca__sigla">PR7</span><span class="marca__nome">Arquitetura</span></span>
+        <span class="marca">${logoSolidoSvg({ classe: 'marca__simbolo' })}<span class="marca__sigla">PR7</span><span class="marca__nome">Arquitetura</span></span>
         <button class="detalhe__fechar" type="button" data-fechar>Fechar<i aria-hidden="true"></i></button>
       </div>
       <article>

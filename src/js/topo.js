@@ -1,12 +1,9 @@
 // Topo fixo: transparente sobre a foto, sólido depois dela; some ao descer e volta ao subir.
-// Também marca no menu a seção visível e controla o botão flutuante do WhatsApp.
+// Também marca no menu a seção visível e carrega o mapa só quando ele se aproxima.
 export function iniciarTopo() {
   const topo = document.querySelector('[data-topo]');
   const abertura = document.querySelector('.abertura');
-  const whats = document.querySelector('[data-whats]');
-  const contato = document.querySelector('#contato');
   let ultimoY = window.scrollY;
-  let contatoVisivel = false;
 
   const atualizar = () => {
     const y = window.scrollY;
@@ -17,17 +14,12 @@ export function iniciarTopo() {
     if (y > limite + 200 && descendo) topo.classList.add('topo--oculto');
     else if (subindo || y <= limite) topo.classList.remove('topo--oculto');
     ultimoY = y;
-    whats?.classList.toggle('visivel', y > window.innerHeight * 0.8 && !contatoVisivel);
   };
   window.addEventListener('scroll', atualizar, { passive: true });
   atualizar();
 
   // O topo nunca fica escondido quando algo dentro dele recebe foco pelo teclado
   topo.addEventListener('focusin', () => topo.classList.remove('topo--oculto'));
-
-  if (contato && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => { contatoVisivel = e.isIntersecting; atualizar(); }, { threshold: 0.15 }).observe(contato);
-  }
 
   // Item de menu da seção atual
   const links = new Map([...document.querySelectorAll('.topo__nav a')].map((a) => [a.getAttribute('href').slice(1), a]));

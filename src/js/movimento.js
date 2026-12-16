@@ -55,17 +55,29 @@ export function iniciarMovimento({ reduzMovimento }) {
 }
 
 function animar() {
-  // ——— Abertura: a planta se desenha, depois o texto sobe ———
-  const planta = document.querySelector('[data-planta]');
-  const caminhos = planta ? [...planta.querySelectorAll('path')] : [];
-  caminhos.forEach((p) => p.setAttribute('pathLength', '1'));
+  // ——— Abertura: linhas soltas chegam de vários lados e se alinham formando o logo PR7 ———
+  const svgLogo = document.querySelector('[data-logo-linhas]');
+  const linhas = svgLogo ? [...svgLogo.querySelectorAll('.logo-linhas__tracos line')] : [];
+  const guias = svgLogo ? [...svgLogo.querySelectorAll('.logo-linhas__guias line')] : [];
+  const r = gsap.utils.random;
 
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
   tl.from('.abertura__img', { scale: 1.14, duration: 2.4, ease: 'power3.out' }, 0)
-    .fromTo(caminhos, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut', stagger: 0.06 }, 0.2)
-    .from('.abertura__titulo .linha > span', { yPercent: 110, duration: 1.4, stagger: 0.12 }, 0.6)
-    .from('.abertura__sub', { autoAlpha: 0, y: 20, duration: 1.2 }, 1.0)
-    .from('.abertura__rolar, .topo__barra', { autoAlpha: 0, duration: 1.2 }, 1.2);
+    .from(linhas, {
+      x: () => r(-520, 520),
+      y: () => r(-380, 380),
+      rotation: () => r(-80, 80),
+      scale: () => r(0.4, 1.6),
+      opacity: 0,
+      transformOrigin: '50% 50%',
+      duration: 2.1,
+      ease: 'expo.inOut',
+      stagger: { each: 0.022, from: 'random' },
+    }, 0.15)
+    .fromTo(guias, { opacity: 0 }, { opacity: 0.22, duration: 1.4, stagger: 0.12, ease: 'power1.out' }, 1.6)
+    .from('.abertura__titulo .linha > span', { yPercent: 110, duration: 1.4, stagger: 0.12 }, 0.7)
+    .from('.abertura__sub', { autoAlpha: 0, y: 20, duration: 1.2 }, 1.1)
+    .from('.abertura__rolar, .topo__barra', { autoAlpha: 0, duration: 1.2 }, 1.3);
 
   // Parallax leve na foto da abertura
   gsap.to('.abertura__img', {

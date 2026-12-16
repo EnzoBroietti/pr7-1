@@ -63,6 +63,7 @@
   <header class="topo" data-topo>
     <div class="topo__barra">
       <a class="marca" href="#inicio" aria-label="PR7 Arquitetura, voltar ao início">
+        <svg class="marca__simbolo" viewBox="0 0 346 306" aria-hidden="true" focusable="false"><path d="M0 14L345 14M331 0L331 192M0 178L345 178M14 164L14 292M8 12L236 182M243 226L326 288" fill="none" stroke="currentColor" stroke-width="28"/></svg>
         <span class="marca__sigla">PR7</span>
         <span class="marca__nome">Arquitetura</span>
       </a>
@@ -94,7 +95,7 @@
     </nav>
     <div class="menu-cheio__rodape">
       <a class="botao botao--claro" href="#contato">Iniciar projeto</a>
-      <p>R. Blumenau, 242, Schroeder/SC<br><a href="https://wa.me/5547991915696">(47) 99191-5696</a></p>
+      <p>R. Blumenau, 242, Schroeder/SC<br><a href="https://wa.me/5547991915696?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20PR7%20Arquitetura%20e%20gostaria%20de%20marcar%20um%20hor%C3%A1rio%20para%20conversar%20sobre%20um%20projeto.">(47) 99191-5696</a></p>
     </div>
   </div>
 
@@ -106,28 +107,8 @@
       </div>
       <div class="abertura__veu" aria-hidden="true"></div>
 
-      <!-- Planta desenhada sobre a foto: assinatura visual da PR7 -->
-      <svg class="abertura__planta" viewBox="0 0 640 440" aria-hidden="true" focusable="false" data-planta>
-        <g class="planta__paredes">
-          <path d="M40 40 H600 V400 H40 Z"/>
-          <path d="M40 210 H250"/>
-          <path d="M310 210 H420 V400"/>
-          <path d="M250 40 V150"/>
-          <path d="M420 40 V140"/>
-          <path d="M420 180 V210 H600"/>
-          <path d="M520 210 V400"/>
-        </g>
-        <g class="planta__detalhes">
-          <path d="M250 210 A60 60 0 0 1 310 150"/>
-          <path d="M420 140 A40 40 0 0 1 460 180"/>
-          <path d="M70 70 H220 V180 H70 Z"/>
-          <path d="M290 70 H390 V110 H290 Z"/>
-          <path d="M450 240 H500 V370 H450 Z"/>
-          <path d="M120 400 V420 M330 400 V420"/>
-          <path d="M120 412 H330"/>
-          <path d="M620 40 V400 M612 40 H628 M612 400 H628"/>
-        </g>
-      </svg>
+      <!-- Logo da PR7 formado por linhas que se alinham (montado em src/js/logo.js) -->
+      <svg class="abertura__logo" aria-hidden="true" focusable="false" data-logo-linhas></svg>
 
       <div class="abertura__texto">
         <h1 id="abertura-titulo" class="abertura__titulo">
@@ -152,7 +133,7 @@
           </figure>
 
           <div class="estudio__texto texto-corrido" data-revelar>
-            <p>A PR7 Arquitetura é o escritório do arquiteto Paulo R. Ribeiro, em Schroeder/SC. Cada projeto começa por uma conversa sobre como você vive, e quem desenha a sua casa é quem acompanha a obra até a entrega.</p>
+            <p>A PR7 Arquitetura é o escritório do arquiteto Paulo R. Ribeiro, em Schroeder/SC, criado no fim de 2018. Cada projeto começa por uma conversa sobre como você vive, e quem desenha a sua casa é quem acompanha a obra até a entrega.</p>
             <p>Além de casas e interiores, a PR7 trabalha com arquitetura modular e construção off-site: partes da obra são fabricadas fora do terreno e montadas no lugar, com prazo mais previsível, menos desperdício e um canteiro mais limpo. Paulo também é fundador da Noach Construtech. <span class="confirmar">[CONFIRMAR]</span></p>
           </div>
 
@@ -179,20 +160,20 @@
       <div class="moldura">
         <ul class="numeros__lista">
           <li class="numeros__item numeros__item--google">
-            <span class="numeros__valor"><span data-contar="5,0">5,0</span><span class="numeros__estrela" aria-hidden="true">★</span></span>
+            <span class="numeros__valor">5,0<span class="numeros__estrela" aria-hidden="true">★</span></span>
             <span class="numeros__rotulo">nota no Google, com 19 avaliações</span>
           </li>
           <li class="numeros__item">
-            <span class="numeros__valor">00</span>
-            <span class="numeros__rotulo">anos de atuação <span class="confirmar">[CONFIRMAR]</span></span>
+            <span class="numeros__valor">2018</span>
+            <span class="numeros__rotulo">ano em que a PR7 nasceu, no fim de 2018</span>
+          </li>
+          <li class="numeros__item">
+            <span class="numeros__valor"><span class="numeros__prefixo">quase</span>10</span>
+            <span class="numeros__rotulo">anos de experiência em arquitetura</span>
           </li>
           <li class="numeros__item">
             <span class="numeros__valor">00</span>
             <span class="numeros__rotulo">projetos entregues <span class="confirmar">[CONFIRMAR]</span></span>
-          </li>
-          <li class="numeros__item">
-            <span class="numeros__valor">00</span>
-            <span class="numeros__rotulo">obras acompanhadas <span class="confirmar">[CONFIRMAR]</span></span>
           </li>
         </ul>
       </div>
@@ -296,17 +277,41 @@
               <div class="campo">
                 <label for="f-tipo">Tipo de projeto</label>
                 <select id="f-tipo" name="tipo">
-                  <option>Casa (residencial)</option>
-                  <option>Interiores</option>
-                  <option>Comercial</option>
-                  <option>Construção modular</option>
-                  <option>Reforma</option>
-                  <option>Ainda não sei</option>
+                  <option value="casa">Casa (residencial)</option>
+                  <option value="interiores">Interiores</option>
+                  <option value="espaço comercial">Comercial</option>
+                  <option value="construção modular">Construção modular</option>
+                  <option value="reforma">Reforma</option>
+                  <option value="ainda não sei">Ainda não sei</option>
                 </select>
               </div>
               <div class="campo">
-                <label for="f-cidade">Cidade da obra <span class="campo__opcional">(opcional)</span></label>
-                <input id="f-cidade" name="cidade" type="text" autocomplete="address-level2">
+                <label for="f-fase">Em que fase você está?</label>
+                <select id="f-fase" name="fase">
+                  <option>Tenho o terreno e quero projetar</option>
+                  <option>Ainda vou comprar o terreno</option>
+                  <option>Já tenho projeto, preciso de acompanhamento de obra</option>
+                  <option>Quero reformar um imóvel pronto</option>
+                  <option>Só estou pesquisando por enquanto</option>
+                </select>
+              </div>
+              <div class="campo campo--duplo">
+                <div class="campo">
+                  <label for="f-cidade">Cidade da obra <span class="campo__opcional">(opcional)</span></label>
+                  <input id="f-cidade" name="cidade" type="text" autocomplete="address-level2">
+                </div>
+                <div class="campo">
+                  <label for="f-metragem">Tamanho aproximado <span class="campo__opcional">(opcional)</span></label>
+                  <input id="f-metragem" name="metragem" type="text" inputmode="numeric" placeholder="Ex.: 150 m²">
+                </div>
+              </div>
+              <div class="campo">
+                <label for="f-horario">Melhor horário para conversar</label>
+                <select id="f-horario" name="horario">
+                  <option>Manhã (8h30–12h)</option>
+                  <option>Tarde (13h30–18h)</option>
+                  <option>Qualquer horário</option>
+                </select>
               </div>
               <div class="campo">
                 <label for="f-msg">Mensagem <span class="campo__opcional">(opcional)</span></label>
@@ -320,7 +325,7 @@
             <dl>
               <div><dt>Endereço</dt><dd>R. Blumenau, 242<br>Schroeder/SC, 89275-000<br><a class="link-sublinhado" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Blumenau,+242,+Schroeder,+SC,+89275-000" target="_blank" rel="noopener">Como chegar<span class="sr-only"> (abre em nova aba)</span></a></dd></div>
               <div><dt>Atendimento</dt><dd>Segunda a sexta<br>8h30–12h e 13h30–18h</dd></div>
-              <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5547991915696" target="_blank" rel="noopener">(47) 99191-5696</a></dd></div>
+              <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5547991915696?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20PR7%20Arquitetura%20e%20gostaria%20de%20marcar%20um%20hor%C3%A1rio%20para%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">(47) 99191-5696</a></dd></div>
               <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/pr7arquitetura/" target="_blank" rel="noopener">@pr7arquitetura</a></dd></div>
               <div><dt>E-mail</dt><dd><span class="confirmar">[CONFIRMAR]</span></dd></div>
             </dl>
@@ -335,18 +340,19 @@
 
   <footer class="rodape">
     <div class="moldura rodape__grade">
-      <p class="rodape__marca">PR7 <span>Arquitetura</span></p>
+      <p class="rodape__marca"><svg class="marca__simbolo" viewBox="0 0 346 306" aria-hidden="true" focusable="false"><path d="M0 14L345 14M331 0L331 192M0 178L345 178M14 164L14 292M8 12L236 182M243 226L326 288" fill="none" stroke="currentColor" stroke-width="28"/></svg><span class="rodape__sigla">PR7</span> <span>Arquitetura</span></p>
       <p>Paulo R. Ribeiro, arquiteto<br>CAU <span class="confirmar">[CONFIRMAR]</span></p>
       <p>R. Blumenau, 242<br>Schroeder/SC</p>
       <ul class="rodape__links">
         <li><a href="https://www.instagram.com/pr7arquitetura/" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://wa.me/5547991915696" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://wa.me/5547991915696?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20PR7%20Arquitetura%20e%20gostaria%20de%20marcar%20um%20hor%C3%A1rio%20para%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">WhatsApp</a></li>
       </ul>
       <p class="rodape__fim"><span>© <span data-ano>2026</span> PR7 Arquitetura</span><span>Site por <span class="confirmar">[CONFIRMAR]</span></span></p>
     </div>
   </footer>
 
-  <a class="whats-flutuante" href="https://wa.me/5547991915696" target="_blank" rel="noopener" aria-label="Conversar com a PR7 no WhatsApp" data-whats>
+  <a class="whats-flutuante" href="https://wa.me/5547991915696?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20PR7%20Arquitetura%20e%20gostaria%20de%20marcar%20um%20hor%C3%A1rio%20para%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" aria-label="Conversar com a PR7 no WhatsApp" data-whats>
+    <span class="whats-flutuante__texto" aria-hidden="true">Agende uma conversa</span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>
   </a>
 

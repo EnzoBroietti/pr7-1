@@ -12,7 +12,7 @@ function imagensNoHtml() {
     name: 'pr7-imagens-no-html',
     async transformIndexHtml(html) {
       const v = Date.now();
-      const { imagens } = await import(pathToFileURL(resolve(raiz, 'src/data/imagens.js')).href + `?v=${v}`);
+      const { imagens, SITE } = await import(pathToFileURL(resolve(raiz, 'src/data/imagens.js')).href + `?v=${v}`);
       const { imgHtml, urlCompartilhamento } = await import(pathToFileURL(resolve(raiz, 'src/js/img.js')).href + `?v=${v}`);
       return html
         .replace(/<img\s+data-img="([\w-]+)"([^>]*)>/g, (_, chave, resto) => {
@@ -23,7 +23,7 @@ function imagensNoHtml() {
           const prioridade = /data-prioridade/.test(resto);
           return imgHtml(img, { sizes, classe, prioridade, larguraMax: 2200 });
         })
-        .replace(/%OG_IMAGE%/g, urlCompartilhamento(imagens.compartilhamento));
+        .replace(/%OG_IMAGE%/g, urlCompartilhamento(imagens.compartilhamento, SITE));
     },
   };
 }

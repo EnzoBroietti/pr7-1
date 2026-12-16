@@ -1,19 +1,20 @@
 /* ==========================================================
    TOKENS — cores, fontes, espaços. Troque aqui e vale para o site todo.
-   Paleta "Pedra e madeira" (pr7-1), tirada do Instagram da PR7.
+   Paleta da pr7-1: grafite, bege e laranja queimado.
    ========================================================== */
 :root {
   /* Cores base */
-  --papel: #F2F1EE;          /* fundo principal */
-  --pedra: #D8D5CF;          /* fundo secundário, linhas */
-  --grafite: #2A2A29;        /* fundo escuro secundário */
-  --preto: #161616;          /* fundo escuro, texto principal */
-  --cinza: #57595D;          /* texto de apoio (AA sobre papel e pedra) */
-  --cinza-claro: #A3A39F;    /* texto de apoio sobre fundo escuro */
+  --papel: #ECE6DC;          /* fundo principal: bege claro */
+  --pedra: #DCD1C1;          /* areia: fundo secundário, linhas */
+  --grafite: #2A2A29;        /* fundo escuro */
+  --preto: #1B1B1A;          /* fundo mais escuro, texto principal */
+  --cinza: #55524C;          /* texto de apoio (AA sobre papel e areia) */
+  --cinza-claro: #A8A49C;    /* texto de apoio sobre fundo escuro */
 
-  /* Destaque (troque estas duas para mudar a personalidade) */
-  --destaque: #C2AB99;       /* madeira: usar sobre fundos escuros */
-  --destaque-escuro: #62513D;/* madeira escura: texto e links sobre fundos claros */
+  /* Destaque: laranja queimado */
+  --laranja: #9A4521;        /* blocos e botões (texto claro por cima) */
+  --destaque: #D9875A;       /* laranja sobre fundos escuros */
+  --destaque-escuro: #8F3F1E;/* laranja para texto e links sobre fundos claros */
 
   /* Fontes */
   --fonte-titulo: 'Instrument Serif', 'Times New Roman', serif;
@@ -42,7 +43,7 @@
 
   /* Camadas */
   --z-topo: 50;
-  --z-whats: 40;
+  --z-whats: 80;          /* bolha do WhatsApp fica acima até do detalhe do projeto */
   --z-menu: 60;
   --z-detalhe: 70;
 }

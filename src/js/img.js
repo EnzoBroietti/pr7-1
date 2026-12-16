@@ -57,7 +57,7 @@ export function imgHtml(img, { sizes = '100vw', classe = '', prioridade = false,
 }
 
 /** URL absoluta para Open Graph. */
-export function urlCompartilhamento(img) {
+export function urlCompartilhamento(img, site = '') {
   if (img.tipo === 'picsum') return `https://picsum.photos/id/${img.id}/1200/630.jpg`;
-  return fontes(img).src;
+  return new URL(fontes(img).src, site).href;
 }
