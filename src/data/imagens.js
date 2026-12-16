@@ -42,12 +42,6 @@ export const imagens = {
     proporcao: 4 / 5,
     foco: '50% 35%',
   },
-  estudioDetalhe: {
-    ...local('img/estudio-escritorio.webp'),
-    alt: 'Entrada com a placa da PR7 iluminada à noite',
-    proporcao: 1,
-    foco: '50% 50%',
-  },
 
   // ——— Prévia do link compartilhado (WhatsApp, Instagram…) ———
   compartilhamento: {

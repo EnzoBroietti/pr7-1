@@ -341,7 +341,7 @@ section[id] { scroll-margin-top: 4.5rem; }
 .estudio__grade { display: grid; gap: clamp(2.5rem, 5vw, 4rem) var(--vao); }
 .estudio__titulo { max-width: 16ch; }
 .estudio__retrato { width: 82%; }
-.estudio__retrato img, .estudio__detalhe img { width: 100%; object-fit: cover; background: var(--pedra); }
+.estudio__retrato img { width: 100%; object-fit: cover; background: var(--pedra); }
 .estudio__retrato figcaption { margin-top: 1rem; font-size: var(--t-pequeno); line-height: 1.5; color: var(--cinza); }
 .estudio__retrato figcaption strong { color: var(--preto); font-weight: 600; }
 .estudio__texto { font-size: var(--t-lead); line-height: 1.6; }
@@ -355,7 +355,11 @@ section[id] { scroll-margin-top: 4.5rem; }
 }
 .estudio__elogios li:last-child { border-bottom: 1px solid var(--pedra); }
 .estudio__elogios li::before { content: "+"; color: var(--destaque-escuro); font-weight: 400; }
-.estudio__detalhe { width: 52%; margin-left: auto; overflow: hidden; }
+.estudio__endereco { padding: 1.5rem 0 0; border-top: 1px solid var(--grafite); max-width: 26rem; }
+.estudio__endereco-titulo { font-size: var(--t-pequeno); font-weight: 600; color: var(--destaque-escuro); margin-bottom: 0.75rem; }
+.estudio__endereco-rua { font-family: var(--fonte-titulo); font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem); line-height: 1.1; }
+.estudio__endereco-aviso { margin-top: 0.5rem; }
+.estudio__endereco-horario { margin: 1rem 0 1.25rem; font-size: var(--t-pequeno); color: var(--cinza); line-height: 1.5; }
 
 @media (min-width: 768px) {
   .estudio__grade { grid-template-columns: repeat(12, 1fr); }
@@ -363,14 +367,14 @@ section[id] { scroll-margin-top: 4.5rem; }
   .estudio__retrato { grid-column: 1 / span 5; width: auto; grid-row: 2 / span 2; }
   .estudio__texto { grid-column: 7 / -1; }
   .estudio__elogios { grid-column: 7 / -1; }
-  .estudio__detalhe { display: none; }
+  .estudio__endereco { grid-column: 7 / -1; }
 }
 @media (min-width: 1024px) {
   .estudio__titulo { grid-column: 1 / span 9; }
   .estudio__retrato { grid-column: 1 / span 4; }
   .estudio__texto { grid-column: 6 / span 6; }
   .estudio__elogios { grid-column: 6 / span 4; }
-  .estudio__detalhe { display: block; grid-column: 11 / span 2; grid-row: 3; width: auto; align-self: end; margin-bottom: -6rem; }
+  .estudio__endereco { grid-column: 6 / span 5; }
 }
 
 /* ==========================================================
